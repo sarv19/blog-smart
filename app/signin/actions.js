@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
 export async function login(formData, redirectUrl) {
-    const supabase = createClient();
+    const supabase = await createClient();
 
     const data = {
         email: formData.get("email"),
@@ -24,7 +24,7 @@ export async function login(formData, redirectUrl) {
 }
 
 export async function signup(formData) {
-    const supabase = createClient();
+    const supabase = await createClient();
 
     const data = {
         email: formData.email,

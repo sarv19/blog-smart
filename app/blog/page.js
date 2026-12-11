@@ -9,10 +9,9 @@ import { Loader } from "lucide-react";
 
 const HomePage = () => {
     const [data, setData] = useState([]);
-    const [isLoading, setIsLoading] = useState(false);
+    const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        setIsLoading(true);
         const getData = async () => {
             const { data: blogs, error: fetchError } = await supabase
                 .from("content")

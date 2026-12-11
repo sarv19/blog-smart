@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from "react";
+import { useContext, useState } from "react";
 // import {
 //     DropdownMenu,
 //     DropdownMenuContent,
@@ -11,16 +11,16 @@ import { UserContext } from "@/app/blog/layout";
 import { Button } from "../ui/button";
 
 const Setting = () => {
-    const [file, setFile] = useState(null);
     const [avatarUrl, setAvatarUrl] = useState("");
     const { user } = useContext(UserContext);
 
     const handleFileChange = async (e) => {
         const selectedFile = e.target.files[0];
+        if (!selectedFile) return;
 
         const reader = new FileReader();
         reader.onload = () => {
-            setFile({
+            void handleUpload({
                 name: selectedFile.name,
                 type: selectedFile.type,
                 base64: reader.result.split(",")[1], // Strip out the base64 prefix
@@ -29,13 +29,7 @@ const Setting = () => {
         reader.readAsDataURL(selectedFile);
     };
 
-    useEffect(() => {
-        if (file) {
-            handleUpload();
-        }
-    }, [file]);
-
-    const handleUpload = async () => {
+    const handleUpload = async (file) => {
         if (!file) {
             alert("Please select a file to upload");
             return;
